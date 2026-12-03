@@ -1,11 +1,16 @@
-# 手順1．
-接続中のUSB機器の一覧（ID）を確認するまずは対象デバイス（GPSユニット、M5StickC Plus2、Webカメラ）をRaspberry Pi 5に接続し、lsusb で一覧を出します。
+# 接続デバイスに固定のデバイス名を割り当てる
+## 手順1．ベンダーID、プロダクトIDを調べる
+WebカメラやGPSユニット、M5StickC Plus2などの余分なものを接続せず、キーボードやマウスなど必要なものだけをRaspberry Pi 5に接続し、lsusbを実行します。
 ```
 lsusb
 ```
-出力例から、ID xxxx:yyyy の形式になっている部分を探します。
-左側の4桁（xxxx）が ベンダーID（idVendor）右側の4桁（yyyy）が プロダクトID（idProduct）
-デバイスを1つ抜き差ししながら lsusb を2回実行すると、増減した行からどの機器のIDかが確実に特定できます。
+その後、Webカメラを追加で接続して、lsusbを実行します。増加したものがWebカメラになります。
+出力内容の、```ID xxxx:yyyy```といった記載内容に注目します。
+左側の4桁```xxxx```が ベンダーID（idVendor）、右側の4桁```yyyy```が プロダクトID（idProduct）です。
+下記の例の場合は、```1234```がベンダーID、```abcd```がデバイスIDになります。
+例```Bus 001 Device 001: ID 1234:abcd```
+このベンダーIDとデバイスIDを控えておいてください。
+GPSユニット、M5Stick CPlus2についても同じことを行います。
 
 2. デバイス種別と属性を絞り込むlsusb で得たIDをもとに、udevルールに必要な SUBSYSTEM や追加属性を確認します。
 シリアル通信デバイス（GPSユニット・M5StickC Plus2 など）：SUBSYSTEM=="tty" で扱うのが基本です。
