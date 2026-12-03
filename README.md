@@ -13,5 +13,5 @@
 - OpenCV：Webカメラからのフレーム取得と録画保存
 ## 手順
 ###記録機
-ここでは、RaspberryPiの初期設定は済んでいるものとして進めます。
+ここでは、RaspberryPiの初期設定は済んでいるものとして進めます。<br>
 まだ初期設定が終わっていない方は、[公式ドキュメント(英語)](https://www.raspberrypi.com/documentation/computers/getting-started.html)や[ラズパイスクール(非公式)](https://raspi-school.com/getting-started-with-raspberrypi/)を参考に初期設定を済ませてください。
