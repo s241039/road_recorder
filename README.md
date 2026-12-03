@@ -6,7 +6,7 @@
 - M5Stick C Plus2：加速度取得用
 - GPSユニット：位置情報取得用
 - Webカメラ：路面映像取得用
-### ■ 必要なソフト/ライブラリ類
+### ■ 必要なOS/ライブラリ類
 - Raspberry Pi OS：Raspberry Piの動作用
 - PySerial：GPSユニットやM5Stick C Plus2とのUSBシリアル通信
 - pynmea2：位置情報の加工
