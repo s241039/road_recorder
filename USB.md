@@ -1,6 +1,6 @@
 # 接続デバイスに固定のデバイス名を割り当てる
 ## 手順1．ベンダーID、プロダクトIDを調べる
-WebカメラやGPSユニット、M5StickC Plus2などの余分なものを接続せず、キーボードやマウスなど必要なものだけをRaspberry Pi 5に接続し、lsusbを実行します。
+WebカメラやGPSユニット、M5StickC Plus2などの余分なものを接続せず、キーボードやマウスなど必要なものだけをRaspberry Pi 5に接続し、ターミナルでlsusbを実行します。
 ```
 lsusb
 ```
@@ -12,27 +12,24 @@ lsusb
 このベンダーIDとデバイスIDを控えておいてください。
 GPSユニット、M5Stick CPlus2についても同じことを行います。
 
-2. デバイス種別と属性を絞り込むlsusb で得たIDをもとに、udevルールに必要な SUBSYSTEM や追加属性を確認します。
-シリアル通信デバイス（GPSユニット・M5StickC Plus2 など）：SUBSYSTEM=="tty" で扱うのが基本です。
-Webカメラ：SUBSYSTEM=="video4linux" で扱い、複数ノードが作られる場合は ATTR{index}=="0" のようにメインの映像ストリーム側を指定します。
-必要に応じて、対象デバイスパス（例: /dev/ttyUSB0、/dev/ttyACM0、/dev/video0）を指定して詳細属性を確認します。
-```
-udevadm info -a -n /dev/ttyUSB0 | grep -E "idVendor|idProduct|SUBSYSTEM"
-```
-確認方法： 調べたい機器に紐づく idVendor と idProduct の値が、想定した16進数4桁（小文字）で表示されることを確認します。
-
-3. /etc/udev/rules.d/ に .rules ファイルを作成する調べた idVendor と idProduct を使って、固定名（SYMLINK+="..."）を定義するルールファイルを作成します。
-4. ファイル名は 99-usb.rules のように番号プレフィックスを付けると管理しやすくなります。
+2. 控えたIDをもとに、udevルールを作成する。
+ターミナルの特権で、```.rules```ファイルを作成します。
 ```
 sudo nano /etc/udev/rules.d/99-usb.rules
 ```
-書き込む内容の例（各行の idVendor / idProduct は実機で確認した値に置き換えます）:
+新規ファイルが作成され、エディターが開くので、書込内容の例を参考にしながら、下記内容を先ほど控えた値に置き換えて記入し、ctrl+Oで保存、ctrl+Xでエディターを閉じてください。
+１行目はWebカメラ、２行目はGPSユニット、３行目はM5Stick CPlus2のIDを記載してください
 ```
-SUBSYSTEM=="tty", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="23a3", SYMLINK+="gps0"
-SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", SYMLINK+="m5stick"
-SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1d6b", ATTRS{idProduct}=="0102", ATTR{index}=="0" SYMLINK+="cam0"
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="WebカメラのベンダーID", ATTRS{idProduct}=="WebカメラのデバイスID", ATTR{index}=="0" SYMLINK+="cam0"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="GPSユニットのベンダーID", ATTRS{idProduct}=="GPSユニットのデバイスID", SYMLINK+="gps0"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="M5Stick CPlus2のベンダーID", ATTRS{idProduct}=="M5Stick CPlus2のデバイスID", SYMLINK+="m5stick"
 ```
-確認方法： 保存後、ファイルが /etc/udev/rules.d/99-usb.rules に存在し、構文ミスやIDの打ち間違いがないか cat /etc/udev/rules.d/99-usb.rules で確認します。
+書込内容の例
+```
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="abcd", ATTR{index}=="0" SYMLINK+="cam0"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2345", ATTRS{idProduct}=="bcde", SYMLINK+="gps0"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="3456", ATTRS{idProduct}=="cdef", SYMLINK+="m5stick"
+```
 
 4. ルールを反映してシンボリックリンクを確認するルールファイルを置いただけでは即座に反映されない場合があるため、リロードとトリガーを実行します。
 ```
