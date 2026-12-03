@@ -1,4 +1,5 @@
-1. 接続中のUSB機器の一覧（ID）を確認するまずは対象デバイス（GPSユニット、M5StickC Plus2、Webカメラ）をRaspberry Pi 5に接続し、lsusb で一覧を出します。
+# 手順1．
+接続中のUSB機器の一覧（ID）を確認するまずは対象デバイス（GPSユニット、M5StickC Plus2、Webカメラ）をRaspberry Pi 5に接続し、lsusb で一覧を出します。
 ```
 lsusb
 ```
