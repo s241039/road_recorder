@@ -43,7 +43,7 @@ GPSユニット、M5Stick CPlus2についても同じことを行います。
 ```
 sudo nano /etc/udev/rules.d/99-usb.rules
 ```
-新規ファイルが作成され、エディターが開くので、書込内容の例を参考にしながら、下記内容を先ほど控えた値に置き換えて記入し、ctrl+Oで保存、ctrl+Xでエディターを閉じてください。
+新規ファイルが作成され、エディターが開くので、書込内容の例を参考にしながら、下記内容を先ほど控えた値に置き換えて記入し、```ctrl+o```で保存、```ctrl+x```でエディターを閉じてください。
 １行目はWebカメラ、２行目はGPSユニット、３行目はM5Stick CPlus2のIDを記載してください
 ```
 SUBSYSTEM=="video4linux", ATTRS{idVendor}=="WebカメラのベンダーID", ATTRS{idProduct}=="WebカメラのデバイスID", ATTR{index}=="0" SYMLINK+="cam0"
@@ -63,3 +63,12 @@ SUBSYSTEM=="tty", ATTRS{idVendor}=="3456", ATTRS{idProduct}=="cdef", SYMLINK+="m
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
+#### 手順3．プログラム自動起動設定
+RaspberryPiにプログラムの書き込みと、起動した際に自動的に録画開始できるように設定します。
+下記リンクからダウンロードした```.zip```ファイルを展開して、```ディレクトリ```に保存します。
+これではまだ自動起動しないため、ターミナルの特権```.service```ファイルを作成し、自動起動できるように準備します。
+```
+sudo nano /etc/systemd/system/recorder.service
+```
+新規ファイルが作成され、エディターが開くので、Recorder.py用の下記内容を入力し、```ctrl+o```で保存、```ctrl+x```でエディターを閉じてください。
+同じ手順で、```gps.py```、```imu_receiver.py```、
