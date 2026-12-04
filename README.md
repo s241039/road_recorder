@@ -80,7 +80,7 @@ RaspberryPiにプログラムの書き込みと、起動した際に自動的に
 ```
 sudo nano /etc/systemd/system/recorder.service
 ```
-新規ファイルが作成され、エディターが開くので、Recorder.py用の下記内容を入力し、```ctrl+o```で保存、```ctrl+x```でエディターを閉じてください。
+新規ファイルが作成され、エディターが開くので、recorder.py用の下記内容を入力し、```ctrl+o```で保存、```ctrl+x```でエディターを閉じてください。
 ```
 [Unit]
 Description=Recorder Service
@@ -185,4 +185,53 @@ WantedBy=multi-user.target
 sudo systemctl daemon-reload
 sudo systemctl enable recorder.service gps.service android_gps.service imu_receiver.service
 sudo systemctl start recorder.service gps.service android_gps.service imu_receiver.service
+```
+
+### 解析機
+Raspberry Piのユーザー名：Processer
+
+ここでは、RaspberryPiの初期設定は済んでいるものとして進めます。<br>
+まだ初期設定が終わっていない方は、[公式ドキュメント(英語)](https://www.raspberrypi.com/documentation/computers/getting-started.html)や[ラズパイスクール(非公式)](https://raspi-school.com/getting-started-with-raspberrypi/)を参考に初期設定を済ませてください。
+
+#### 手順1．プログラム自動起動設定
+RaspberryPiにプログラムの書き込みと、起動した際に自動的に録画開始できるように設定します。
+下記リンクからダウンロードした```.zip```ファイルを展開して、```/home/processer/program```に保存します。
+```
+└ home
+  └ processer
+    ├ data
+    └ program
+      └autosync.py
+```
+これではまだ自動起動しないため、ターミナルの特権```.service```ファイルを作成し、自動起動できるように準備します。
+```
+sudo nano /etc/systemd/system/autosync.service
+```
+新規ファイルが作成され、エディターが開くので、下記内容を入力し、```ctrl+o```で保存、```ctrl+x```でエディターを閉じてください。
+```
+[Unit]
+Description=AutoSync Service
+After=network.target
+
+[Service]
+Type=simple
+User=processer
+WorkingDirectory=/home/processer/program
+ExecStart=/usr/bin/python3 /home/processer/program/autosync.py
+Restart=always
+RestartSec=5
+
+KillSignal=SIGTERM
+TimeoutStopSec=15
+SendSIGKILL=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+ターミナルの特権で```.service```ファイルを読み込ませます。
+```
+sudo systemctl daemon-reload
+sudo systemctl enable autosync.service
+sudo systemctl start autosync.service
 ```
