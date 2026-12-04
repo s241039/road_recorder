@@ -65,10 +65,106 @@ sudo udevadm trigger
 ```
 #### 手順3．プログラム自動起動設定
 RaspberryPiにプログラムの書き込みと、起動した際に自動的に録画開始できるように設定します。
-下記リンクからダウンロードした```.zip```ファイルを展開して、```ディレクトリ```に保存します。
+下記リンクからダウンロードした```.zip```ファイルを展開して、```/home/recorder/program```に保存します。
+```
+└ home
+  └ recorder
+    ├ data
+    └ program
+      ├ android_gps.py
+      ├ gps.py
+      ├ imu_receiver.py
+      └recorder.py
+```
 これではまだ自動起動しないため、ターミナルの特権```.service```ファイルを作成し、自動起動できるように準備します。
 ```
 sudo nano /etc/systemd/system/recorder.service
 ```
 新規ファイルが作成され、エディターが開くので、Recorder.py用の下記内容を入力し、```ctrl+o```で保存、```ctrl+x```でエディターを閉じてください。
-同じ手順で、```gps.py```、```imu_receiver.py```、
+```
+[Unit]
+Description=Recorder Service
+After=network.target
+
+[Service]
+Type=simple
+User=recorder
+WorkingDirectory=/home/recorder/program
+ExecStart=/usr/bin/python3 /home/recorder/program/recorder.py
+Restart=always
+RestartSec=5
+
+KillSignal=SIGTERM
+TimeoutStopSec=15
+SendSIGKILL=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+```gps.py```、```android_gps.py```、```imu_receiver.py```についても同じように作業してください。
+
+```gps.py```用
+```
+[Unit]
+Description=GPS Service
+After=network.target
+
+[Service]
+Type=simple
+User=recorder
+WorkingDirectory=/home/recorder/program
+ExecStart=/usr/bin/python3 /home/recorder/program/gps.py
+Restart=always
+RestartSec=5
+
+KillSignal=SIGTERM
+TimeoutStopSec=15
+SendSIGKILL=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```android_gps.py```用
+```
+[Unit]
+Description=GPS Service
+After=network.target
+
+[Service]
+Type=simple
+User=recorder
+WorkingDirectory=/home/recorder/program
+ExecStart=/usr/bin/python3 /home/recorder/program/android_gps.py
+Restart=always
+RestartSec=5
+
+KillSignal=SIGTERM
+TimeoutStopSec=15
+SendSIGKILL=yes
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```imu_receiver.py```用
+```
+[Unit]
+Description=IMU Service
+After=network.target
+
+[Service]
+Type=simple
+User=recorder
+WorkingDirectory=/home/recorder/program
+ExecStart=/usr/bin/python3 /home/recorder/program/imu_receiver.py
+Restart=always
+RestartSec=5
+
+KillSignal=SIGTERM
+TimeoutStopSec=15
+SendSIGKILL=yes
+
+[Install]
+WantedBy=multi-user.target
+```
