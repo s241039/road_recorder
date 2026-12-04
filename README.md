@@ -180,3 +180,9 @@ SendSIGKILL=yes
 [Install]
 WantedBy=multi-user.target
 ```
+ターミナルの特権で```.service```ファイルを読み込ませます。
+```
+sudo systemctl daemon-reload
+sudo systemctl enable recorder.service gps.service android_gps.service imu_receiver.service
+sudo systemctl start recorder.service gps.service android_gps.service imu_receiver.service
+```
