@@ -103,7 +103,8 @@ WantedBy=multi-user.target
 ```
 ```gps.py```、```android_gps.py```、```imu_receiver.py```についても同じように作業してください。
 
-```gps.py```用
+
+↓```gps.py```用
 ```
 [Unit]
 Description=GPS Service
@@ -125,7 +126,8 @@ SendSIGKILL=yes
 WantedBy=multi-user.target
 ```
 
-```android_gps.py```用
+
+↓```android_gps.py```用
 ```
 [Unit]
 Description=GPS Service
@@ -147,7 +149,8 @@ SendSIGKILL=yes
 WantedBy=multi-user.target
 ```
 
-```imu_receiver.py```用
+
+↓```imu_receiver.py```用
 ```
 [Unit]
 Description=IMU Service
