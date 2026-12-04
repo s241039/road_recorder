@@ -106,6 +106,9 @@ WantedBy=multi-user.target
 
 ↓```gps.py```用
 ```
+sudo nano /etc/systemd/system/gps.service
+```
+```
 [Unit]
 Description=GPS Service
 After=network.target
@@ -129,6 +132,9 @@ WantedBy=multi-user.target
 
 ↓```android_gps.py```用
 ```
+sudo nano /etc/systemd/system/android_gps.service
+```
+```
 [Unit]
 Description=GPS Service
 After=network.target
@@ -151,6 +157,9 @@ WantedBy=multi-user.target
 
 
 ↓```imu_receiver.py```用
+```
+sudo nano /etc/systemd/system/imu_receiver.service
+```
 ```
 [Unit]
 Description=IMU Service
