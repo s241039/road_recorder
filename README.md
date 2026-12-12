@@ -15,6 +15,7 @@
 ## 手順
 ### 記録機
 Raspberry Piのユーザー名：Recorder
+IPアドレス：192.168.10.11
 
 ここでは、RaspberryPiの初期設定は済んでいるものとして進めます。<br>
 まだ初期設定が終わっていない方は、[公式ドキュメント(英語)](https://www.raspberrypi.com/documentation/computers/getting-started.html)や[ラズパイスクール(非公式)](https://raspi-school.com/getting-started-with-raspberrypi/)を参考に初期設定を済ませてください。
@@ -186,9 +187,21 @@ sudo systemctl daemon-reload
 sudo systemctl enable recorder.service gps.service android_gps.service imu_receiver.service
 sudo systemctl start recorder.service gps.service android_gps.service imu_receiver.service
 ```
+#### 手順4．通信設定
+記録機と解析機で通信を行えるようにするため、IPアドレスを固定します。
+ターミナルの特権で下記コードを実行し、IPアドレスを固定します。
+```
+sudo nmcli connection modify "Wired connection 1" \
+  ipv4.method manual \
+  ipv4.addresses 192.168.10.11/24 \
+  ipv4.gateway 192.168.10.1 \
+  ipv4.dns "192.168.10.1,8.8.8.8"
+sudo nmcli connection up "Wired connection 1"
+```
 
 ### 解析機
 Raspberry Piのユーザー名：Processer
+IPアドレス：192.168.10.12
 
 ここでは、RaspberryPiの初期設定は済んでいるものとして進めます。<br>
 まだ初期設定が終わっていない方は、[公式ドキュメント(英語)](https://www.raspberrypi.com/documentation/computers/getting-started.html)や[ラズパイスクール(非公式)](https://raspi-school.com/getting-started-with-raspberrypi/)を参考に初期設定を済ませてください。
@@ -234,4 +247,15 @@ WantedBy=multi-user.target
 sudo systemctl daemon-reload
 sudo systemctl enable autosync.service
 sudo systemctl start autosync.service
+```
+#### 手順2．通信設定
+記録機と解析機で通信を行えるようにするため、IPアドレスを固定します。
+ターミナルの特権で下記コードを実行し、IPアドレスを固定します。
+```
+sudo nmcli connection modify "Wired connection 1" \
+  ipv4.method manual \
+  ipv4.addresses 192.168.10.12/24 \
+  ipv4.gateway 192.168.10.1 \
+  ipv4.dns "192.168.10.1,8.8.8.8"
+sudo nmcli connection up "Wired connection 1"
 ```
