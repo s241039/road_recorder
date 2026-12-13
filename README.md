@@ -228,8 +228,8 @@ After=network.target
 [Service]
 Type=simple
 User=processer
-WorkingDirectory=/home/processer/program
-ExecStart=/usr/bin/python3 /home/processer/program/autosync.py
+WorkingDirectory=/home/processer
+ExecStart=/usr/bin/python3 /home/processer/autosync.py
 Restart=always
 RestartSec=5
 
