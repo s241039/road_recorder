@@ -273,9 +273,9 @@ ping -c 3 192.168.10.11
 ```
 ssh-keygen -t ed25519 -f /home/kaken8-processer/.ssh/id_ed25519
 ```
-[!IMPORTANT]
-やばい
-[!WARNING]
-やばい
-[!CAUTION]
-やばい
+> [!IMPORTANT]
+  やばい
+> [!WARNING]
+  やばい
+> [!CAUTION]
+  やばい
