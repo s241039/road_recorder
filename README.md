@@ -208,13 +208,12 @@ IPアドレス：192.168.10.12
 
 #### 手順1．プログラム自動起動設定
 RaspberryPiにプログラムの書き込みと、起動した際に自動的に録画開始できるように設定します。
-```/RaspberryPi_processer```内にある各ファイルを、```/home/processer/program```に保存します。
+```/RaspberryPi_processer```内にある各ファイルを、```/home/processer```に保存します。
 ```
 └ home
   └ processer
     ├ data
-    └ program
-      └autosync.py
+    └ autosync.py
 ```
 これではまだ自動起動しないため、ターミナルの特権```.service```ファイルを作成し、自動起動できるように準備します。
 ```
