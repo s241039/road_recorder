@@ -259,3 +259,23 @@ sudo nmcli connection modify "Wired connection 1" \
   ipv4.dns "192.168.10.1,8.8.8.8"
 sudo nmcli connection up "Wired connection 1"
 ```
+### 記録機と解析機
+#### 手順1．記録機と解析機で行ったIPアドレス設定が正しく行えているか確認します。
+記録機と解析機をEthernetケーブルで接続し、両機とも起動させます。
+両機が起動した状態で、解析機側のターミナルで下記コードを実行し、pingが通ることを確認します。
+'''
+ip -4 addr show eth0
+ping -c 3 192.168.10.11
+'''
+#### 手順2．記録機が解析機に接続されたときにSSHの認証で止まらないように、公開鍵認証の設定を行います。
+##### 手順2-1．SSHキーペアを作成
+解析機のターミナルで下記コードを実行し、SSHキーペアを作成します。
+```
+ssh-keygen -t ed25519 -f /home/kaken8-processer/.ssh/id_ed25519
+```
+[!IMPORTANT]
+やばい
+[!WARNING]
+やばい
+[!CAUTION]
+やばい
