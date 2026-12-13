@@ -197,6 +197,13 @@ sudo nmcli connection modify "Wired connection 1" \
   ipv4.dns "192.168.10.1,8.8.8.8"
 sudo nmcli connection up "Wired connection 1"
 ```
+#### 手順5．権限設定
+解析機側から録画を停止できるように、ターミナルで下記コードを実行し、特権を編集します。
+```
+echo "recorder ALL=(ALL) NOPASSWD: /bin/systemctl stop recorder.service, /bin/systemctl start recorder.service" | sudo tee /etc/sudoers.d/recorder-service
+sudo chmod 0440 /etc/sudoers.d/recorder-service
+sudo visudo -cf /etc/sudoers.d/recorder-service
+```
 
 ### 解析機
 Raspberry Piのユーザー名：Processer
