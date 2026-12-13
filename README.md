@@ -14,7 +14,7 @@
 - OpenCV：Webカメラからのフレーム取得と録画保存
 ## 手順
 ### 記録機
-Raspberry Piのユーザー名：Recorder
+Raspberry Piのユーザー名：recorder
 IPアドレス：192.168.10.11
 
 ここでは、RaspberryPiの初期設定は済んでいるものとして進めます。<br>
@@ -137,7 +137,7 @@ sudo nano /etc/systemd/system/android_gps.service
 ```
 ```
 [Unit]
-Description=GPS Service
+Description=Android GPS Service
 After=network.target
 
 [Service]
@@ -263,17 +263,17 @@ sudo nmcli connection up "Wired connection 1"
 #### 手順1．記録機と解析機で行ったIPアドレス設定が正しく行えているか確認します。
 記録機と解析機をEthernetケーブルで接続し、両機とも起動させます。
 両機が起動した状態で、解析機側のターミナルで下記コードを実行し、pingが通ることを確認します。
-'''
+```
 ip -4 addr show eth0
 ping -c 3 192.168.10.11
-'''
+```
 #### 手順2．記録機が解析機に接続されたときにSSHの認証で止まらないように、公開鍵認証の設定を行います。
 ##### 手順2-1．SSHキーペアを作成
 解析機のターミナルで、下記コードを実行し、SSHキーペアを作成します。
 ```
 ssh-keygen -t ed25519 -f /home/processer/.ssh/id_ed25519
 ```
-#####手順2-1．公開鍵を記録機に登録する
+#####手順2-2．公開鍵を記録機に登録する
 解析機側のターミナルで、下記コードを実行し、先ほど生成したキーペアの公開鍵を記録機に登録します。
 ```
 ssh-copy-id -i ~/.ssh/id_ed25519.pub recorder@192.168.10.11
@@ -284,5 +284,5 @@ SSHで初回接続時には、接続先のサーバーが本物か確認し、�
 ```
 ssh -i /home/processer/.ssh/id_ed25519 recorder@192.168.10.11 "echo OK"
 ```
-初回接続時は、```yes```を入力し、接続します。すると、```known_hosts```に記録機の公開鍵が登録され、次回以降の接続では```known_host```を参照して、なりすましや中間者攻撃を防ぎます。
+初回接続時は、```yes```を入力し、接続します。すると、```known_hosts```に記録機の公開鍵が登録され、次回以降の接続では```known_hosts```を参照して、なりすましや中間者攻撃を防ぎます。
 ２回目以降は、確認メッセージが表示されずに、```OK```が表示されます。
