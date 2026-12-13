@@ -26,6 +26,9 @@ def find_all_session_dirs(target_dir):
             valid_sessions.append(root)
     return sorted(valid_sessions)
 
+def run_remote_ssh(ssh_cmd: str, remote_cmd: str):
+    cmd = f"{ssh_cmd} {REMOTE_USER}@{TARGET_IP} '{remote_cmd}'"
+    return subprocess.run(cmd, shell=True)
 
 # ==========================================================
 # ★ ONNXモデルを最初に1回だけロード（メモリ上に保持）
@@ -43,12 +46,21 @@ while True:
     if result.returncode == 0:
         print("\n[検知] B（ドック接続）を検知しました！")
         time.sleep(3)
+
+        ssh_options = f"ssh -i {KEY_PATH} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+        print(" -> 記録機の recorder.service を停止しています...")
+        stop_res = run_remote_ssh(ssh_options, "sudo systemctl stop recorder.service")
+        if stop_res.returncode != 0:
+            print("【警告】recorder.service の停止に失敗しました。")
+
+        # 録画ファイルのクローズ待ち
+        time.sleep(2)
         
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         local_path = os.path.join(BASE_LOCAL_PATH, timestamp) + "/"
         os.makedirs(local_path, exist_ok=True)
         
-        ssh_options = f"ssh -i {KEY_PATH} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
         cmd = f"rsync -avz --remove-source-files -e '{ssh_options}' {REMOTE_USER}@{TARGET_IP}:{REMOTE_PATH} {local_path}"
         
         transfer_result = subprocess.run(cmd, shell=True)
