@@ -75,7 +75,7 @@ RaspberryPiにプログラムの書き込みと、起動した際に自動的に
       ├ android_gps.py
       ├ gps.py
       ├ imu_receiver.py
-      └recorder.py
+      └ recorder.py
 ```
 これではまだ自動起動しないため、ターミナルの特権```.service```ファイルを作成し、自動起動できるように準備します。
 ```
