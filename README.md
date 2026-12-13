@@ -198,9 +198,9 @@ sudo nmcli connection modify "Wired connection 1" \
 sudo nmcli connection up "Wired connection 1"
 ```
 #### 手順5．権限設定
-解析機側から録画を停止できるように、ターミナルで下記コードを実行し、特権を編集します。
+解析機側から録画の停止やシャットダウンをできるように、ターミナルで下記コードを実行し、特権を編集します。
 ```
-echo "recorder ALL=(ALL) NOPASSWD: /bin/systemctl stop recorder.service, /bin/systemctl start recorder.service" | sudo tee /etc/sudoers.d/recorder-service
+echo "recorder ALL=(ALL) NOPASSWD: /bin/systemctl stop recorder.service, /sbin/poweroff, /usr/sbin/poweroff" | sudo tee /etc/sudoers.d/recorder-service
 sudo chmod 0440 /etc/sudoers.d/recorder-service
 sudo visudo -cf /etc/sudoers.d/recorder-service
 ```
