@@ -14,7 +14,7 @@
 - OpenCV：Webカメラからのフレーム取得と録画保存
 ## 手順
 ### 記録機
-Raspberry Piのユーザー名：recorder
+Raspberry Piのユーザー名：recorder<br>
 IPアドレス：192.168.10.11
 
 ここでは、RaspberryPiの初期設定は済んでいるものとして進めます。<br>
