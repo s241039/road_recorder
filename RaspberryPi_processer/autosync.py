@@ -68,8 +68,20 @@ while True:
         if transfer_result.returncode == 0:
             print(f"【成功】データの取得が完了しました！（保存先: {local_path}）")
             
-            clean_cmd = f"ssh -i {KEY_PATH} -o StrictHostKeyChecking=no {REMOTE_USER}@{TARGET_IP} 'find {REMOTE_PATH} -mindepth 1 -type d -empty -delete'"
-            subprocess.run(clean_cmd, shell=True)
+            run_remote_ssh(
+                ssh_options,
+                f"find {REMOTE_PATH} -mindepth 1 -type d -empty -delete",
+            )
+
+            # --- ここから差し込み：データ回収完了後に記録機をシャットダウン ---
+            print(" -> データ回収が完了しました。記録機をシャットダウンします...")
+            poweroff_res = run_remote_ssh(ssh_options, "sudo /sbin/poweroff")
+            if poweroff_res.returncode == 0:
+                print(" -> シャットダウンコマンドを送信しました。電源が落ちるのを待っています...")
+                time.sleep(5)
+            else:
+                print("【警告】シャットダウンコマンドの送信に失敗しました（sudoers設定を確認してください）。")
+            # --- ここまで差し込み ---
 
             # ------------------------------------------------------
             # 検索ループ（ロード済みの predictor を渡して高速推論）
